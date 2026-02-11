@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Aqua Drinks Timer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="text-align:center; font-family:Arial; background:#e8f8ff;">
+
+<h1>Aqua Drinks Smart Timer</h1>
+<p>Select reminder time:</p>
+
+<button onclick="startTimer(15)">15 Minutes</button>
+<button onclick="startTimer(30)">30 Minutes</button>
+<button onclick="startTimer(60)">60 Minutes</button>
+
+<h2 id="countdown"></h2>
+
+<script>
+function startTimer(minutes) {
+  var seconds = minutes * 60;
+  var countdown = setInterval(function() {
+    seconds--;
+    document.getElementById("countdown").innerHTML =
+      Math.floor(seconds/60) + "m " + (seconds%60) + "s remaining";
+
+    if (seconds <= 0) {
+      clearInterval(countdown);
+      alert("Time to Drink Water!");
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
